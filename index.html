@@ -41,14 +41,35 @@ h2{font-size:1.7rem;margin:0 0 24px;letter-spacing:-.01em}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
 .card.feat{grid-column:1/-1;border-left:6px solid var(--accent2)}
+.shot{margin:-24px -24px 18px;aspect-ratio:16/9;overflow:hidden;border-radius:12px 12px 0 0;background:var(--tag);display:flex;align-items:center;justify-content:center}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot.empty img{display:none}
+.shot.empty::after{content:"Capture à ajouter";color:var(--muted);font-size:14px}
+.card.feat .shot{aspect-ratio:21/9}
 .card h3{margin:0 0 4px;font-size:1.2rem}
 .meta{color:var(--muted);font-size:14px;margin:0 0 12px}
 .card ul{margin:0 0 16px;padding-left:20px}
 .card li{margin-bottom:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:0;list-style:none}
 .tags li{background:var(--tag);border-radius:6px;padding:3px 10px;font-size:13px;margin:0}
-.link{margin-top:14px;font-weight:600;font-size:15px}
+.link{margin-top:16px;align-self:flex-start;padding:8px 16px;border:2px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.link:hover{background:var(--accent);color:var(--bg)}
 .skills{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.roles{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);margin:6px 0 20px}
+.rbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
+.rbox h4{margin:0 0 2px;font-size:1.05rem}
+.rbox p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.minis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.mini{margin:0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--tag);display:flex;align-items:center;justify-content:center}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.mini.empty img{display:none}
+.mini.empty::after{content:"À ajouter";color:var(--muted);font-size:12px}
+.minis span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.docs{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.doc h3{margin:0 0 6px;font-size:1.2rem}
+.doc p{margin:0 0 16px;color:var(--muted)}
+.doc .btn{padding:8px 16px;font-size:15px}
 .skills h3{font-size:1rem;margin:0 0 6px}
 .skills p{margin:0;color:var(--muted)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
@@ -58,12 +79,12 @@ h2{font-size:1.7rem;margin:0 0 24px;letter-spacing:-.01em}
 .tl span{color:var(--muted);font-size:15px}
 footer{padding:48px 0 56px;border-top:1px solid var(--line)}
 footer p{margin:0 0 10px}
-@media (max-width:720px){.hero,.grid,.skills{grid-template-columns:1fr}}
+@media (max-width:720px){.hero,.grid,.skills,.roles,.docs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Navigation"><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Navigation"><a href="#documents">CV et lettre</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
 
 <header class="hero">
   <div>
@@ -79,23 +100,59 @@ footer p{margin:0 0 10px}
   </div>
 </header>
 
+<section id="documents">
+  <h2>CV et lettre de motivation</h2>
+  <div class="docs">
+    <div class="doc"><h3>Curriculum vitae</h3><p>Formation, expériences et compétences en une page.</p>
+      <div class="btns"><a class="btn main" href="documents/CV_Khalil_Debaieb.pdf" target="_blank" rel="noopener">Consulter</a><a class="btn" href="documents/CV_Khalil_Debaieb.pdf" download>Télécharger</a></div></div>
+    <div class="doc"><h3>Lettre de motivation</h3><p>Adressée aux dirigeants et responsables, pour un stage en Data et Business Intelligence.</p>
+      <div class="btns"><a class="btn main" href="documents/Lettre_de_motivation_Khalil_Debaieb.pdf" target="_blank" rel="noopener">Consulter</a><a class="btn" href="documents/Lettre_de_motivation_Khalil_Debaieb.pdf" download>Télécharger</a></div></div>
+  </div>
+</section>
+
 <section id="projets">
   <h2>Projets</h2>
   <div class="grid">
     <article class="card feat">
+      <figure class="shot"><img src="images/tuneps.png" alt="Aperçu de la plateforme TUNEPS" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure>
       <h3>TUNEPS – Plateforme décisionnelle intelligente</h3>
       <p class="meta">Projet de fin d’études · HAICOP, Tunis · février – juillet 2026</p>
       <ul>
-        <li>Plateforme d’analyse et de prédiction des marchés publics tunisiens.</li>
-        <li>Préparation et analyse des données avec Python et Pandas.</li>
-        <li>Tableaux de bord Power BI et indicateurs de performance (KPI).</li>
-        <li>Développement et évaluation de modèles de Machine Learning.</li>
-        <li>Application Flask/MongoDB intégrant un chatbot (API Gemini).</li>
+        <li>Contexte : la plateforme nationale d’achats publics TUNEPS accumule des données sans outil de BI ni de prédiction. J’ai conçu une plateforme d’aide à la décision pour ses trois profils : administrateur, acheteur public et fournisseur.</li>
+        <li>Architecture en 4 couches : MongoDB (données JSON), ETL Python (Pandas, PyMongo, SQLAlchemy), entrepôt de données MySQL, puis restitution avec Power BI et Flask.</li>
+        <li>Tableaux de bord Power BI intégrés à l’application web, avec des KPI propres à chaque profil.</li>
+        <li>Modèles de Machine Learning : Isolation Forest, Random Forest et K-Means, développés sur l’entrepôt de données.</li>
+        <li>Application Flask avec chatbot contextuel (API Gemini). Projet mené en méthode Scrum, en 4 sprints.</li>
       </ul>
-      <ul class="tags"><li>Python</li><li>Pandas</li><li>Power BI</li><li>Flask</li><li>MongoDB</li><li>API Gemini</li></ul>
+      <div class="roles">
+        <div class="rbox"><h4>Espace administrateur</h4><p>Gestion des comptes par rôles, dashboard Power BI et détection d’anomalies par Isolation Forest (offres suspectes, risques de fraude).</p>
+          <div class="minis">
+            <div><figure class="mini"><img src="images/tuneps-admin-dashboard.png" alt="Dashboard administrateur" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Dashboard</span></div>
+            <div><figure class="mini"><img src="images/tuneps-admin-anomalies.png" alt="Modèle de détection d’anomalies" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Modèle anomalies</span></div>
+          </div></div>
+        <div class="rbox"><h4>Acheteur public</h4><p>2 dashboards Power BI, prédiction de la probabilité d’attribution d’un appel d’offres (Random Forest) et profil comportemental (K-Means, 3 profils).</p>
+          <div class="minis">
+            <div><figure class="mini"><img src="images/tuneps-acheteur-dashboard-1.png" alt="Dashboard acheteur 1" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Dashboard 1</span></div>
+            <div><figure class="mini"><img src="images/tuneps-acheteur-dashboard-2.png" alt="Dashboard acheteur 2" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Dashboard 2</span></div>
+            <div><figure class="mini"><img src="images/tuneps-acheteur-ml.png" alt="Modèles ML acheteur" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Random Forest, K-Means</span></div>
+          </div></div>
+        <div class="rbox"><h4>Fournisseur</h4><p>2 dashboards Power BI, segmentation par K-Means et score de performance commerciale (IPC, de 0 à 100) avec benchmark et recommandations.</p>
+          <div class="minis">
+            <div><figure class="mini"><img src="images/tuneps-fournisseur-dashboard-1.png" alt="Dashboard fournisseur 1" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Dashboard 1</span></div>
+            <div><figure class="mini"><img src="images/tuneps-fournisseur-dashboard-2.png" alt="Dashboard fournisseur 2" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Dashboard 2</span></div>
+            <div><figure class="mini"><img src="images/tuneps-fournisseur-ml.png" alt="Modèle ML fournisseur" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>K-Means, score IPC</span></div>
+          </div></div>
+        <div class="rbox"><h4>Chatbot</h4><p>Assistant qui adapte ses réponses au profil connecté et explique les dashboards et les résultats des modèles en langage simple.</p>
+          <div class="minis">
+            <div><figure class="mini"><img src="images/tuneps-chatbot.png" alt="Chatbot TUNEPS" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure><span>Chatbot</span></div>
+          </div></div>
+      </div>
+      <a class="link" href="documents/Rapport_PFE_TUNEPS.pdf" target="_blank" rel="noopener">Lire le rapport complet du PFE</a>
+      <ul class="tags"><li>Python</li><li>Pandas</li><li>Power BI</li><li>Flask</li><li>MongoDB</li><li>MySQL</li><li>Isolation Forest</li><li>Random Forest</li><li>K-Means</li><li>API Gemini</li><li>Scrum</li></ul>
       <a class="link" href="#" target="_blank" rel="noopener">Voir sur GitHub</a>
     </article>
     <article class="card">
+      <figure class="shot"><img src="images/instagram.png" alt="Aperçu du projet de segmentation Instagram" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure>
       <h3>Segmentation comportementale des utilisateurs Instagram</h3>
       <p class="meta">Projet académique · Epitech</p>
       <ul>
@@ -108,6 +165,7 @@ footer p{margin:0 0 10px}
       <a class="link" href="#" target="_blank" rel="noopener">Voir sur GitHub</a>
     </article>
     <article class="card">
+      <figure class="shot"><img src="images/satisfaction-passagers.png" alt="Aperçu du projet de satisfaction des passagers aériens" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure>
       <h3>Analyse prédictive de la satisfaction des passagers aériens</h3>
       <p class="meta">Projet académique · Epitech</p>
       <ul>
@@ -119,6 +177,7 @@ footer p{margin:0 0 10px}
       <a class="link" href="#" target="_blank" rel="noopener">Voir sur GitHub</a>
     </article>
     <article class="card">
+      <figure class="shot"><img src="images/pharma.png" alt="Aperçu du projet de prévision pharmaceutique" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure>
       <h3>Prévision de la consommation pharmaceutique</h3>
       <p class="meta">Projet académique</p>
       <ul>
@@ -163,4 +222,3 @@ footer p{margin:0 0 10px}
 </div>
 </body>
 </html>
-
