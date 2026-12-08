@@ -1,0 +1,25 @@
+{
+  "volume_variable": "daily_active_minutes_instagram",
+  "volume_edges_minutes": [
+    83.0,
+    154.0,
+    220.0,
+    291.0
+  ],
+  "volume_labels": [
+    "Faible",
+    "Moyen",
+    "Élevé",
+    "Très élevé",
+    "Saturé"
+  ],
+  "age_cuts": [],
+  "age_modifier_cut": 35,
+  "age_labels": [
+    "<35",
+    "35+"
+  ],
+  "min_age_targeting": 18,
+  "seed": 0,
+  "stress_high_threshold": 30.0
+}

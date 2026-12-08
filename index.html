@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Khalil Debaieb – Portfolio Data & BI</title>
+<style>
+/* ── Design system ─────────────────────────────────────── */
+:root{
+  --bg:#f3f6fa;--surface:#fff;--ink:#0f2438;--muted:#53657a;
+  --line:#d6dee8;--accent:#2a5a8a;--accent2:#e0a526;--tag:#e4edf7;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;
+  --line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;
+  --line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ── Layout ────────────────────────────────────────────── */
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.navbar .wrap{display:flex;align-items:center;gap:0;height:60px}
+.nav-logo{font-weight:800;font-size:1rem;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:6px;margin-left:32px;flex:1}
+.nav-links a{font-size:14px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:7px;transition:background .15s,color .15s}
+.nav-links a:hover{color:var(--ink);background:var(--tag)}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.theme-btn{background:none;border:1.5px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;transition:all .2s}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
+
+/* ── Hero ───────────────────────────────────────────────── */
+.hero{padding:72px 0 80px;display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+.hero-title{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:14px}
+.hero-role{font-size:1.1rem;color:var(--accent);font-weight:700;margin-bottom:18px}
+.hero-lead{color:var(--muted);max-width:50ch;margin-bottom:32px;font-size:1rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{padding:12px 22px;border-radius:9px;font-weight:700;font-size:15px;border:2px solid var(--accent);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.cta.primary{background:var(--accent);color:#fff}
+.cta.primary:hover{background:transparent;color:var(--accent)}
+.cta.secondary{color:var(--accent)}
+.cta.secondary:hover{background:var(--accent);color:#fff}
+
+/* hero visual — animated chart */
+.hero-visual{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;overflow:hidden}
+.hero-visual svg{width:100%;height:auto}
+.bar-anim{fill:var(--accent);transform-origin:bottom;transform-box:fill-box;animation:growBar .9s ease-out both}
+.bar-anim.hi{fill:var(--accent2)}
+@keyframes growBar{from{transform:scaleY(0)}}
+.hero-visual-label{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.badge{background:var(--tag);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--accent)}
+
+/* ── Section ────────────────────────────────────────────── */
+.section{padding:60px 0;border-top:1px solid var(--line)}
+.section-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-size:1.9rem;font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.section-sub{color:var(--muted);max-width:60ch;margin-bottom:40px;font-size:.97rem}
+
+/* ── Project grid ───────────────────────────────────────── */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+
+/* ── Project card ───────────────────────────────────────── */
+.proj-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;cursor:pointer}
+.proj-card:hover{box-shadow:0 10px 40px rgba(0,0,0,.12);transform:translateY(-3px)}
+.proj-card.featured{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.proj-card.featured .proj-thumb{width:42%;flex-shrink:0;aspect-ratio:auto}
+.proj-thumb{aspect-ratio:16/9;overflow:hidden;background:var(--tag);position:relative}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.proj-card:hover .proj-thumb img{transform:scale(1.05)}
+.proj-thumb-empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;height:100%;min-height:160px}
+.proj-body{padding:24px 26px;display:flex;flex-direction:column;flex:1}
+.proj-category{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+.proj-title{font-size:1.2rem;font-weight:800;line-height:1.25;margin-bottom:10px;color:var(--ink)}
+.proj-desc{font-size:.9rem;color:var(--muted);line-height:1.6;margin-bottom:18px;flex:1}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.proj-tag{background:var(--tag);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--muted)}
+.proj-footer{display:flex;align-items:center;gap:12px;margin-top:auto}
+.proj-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:700;border:2px solid var(--accent);color:var(--accent);transition:all .2s}
+.proj-btn:hover{background:var(--accent);color:#fff}
+.proj-btn svg{transition:transform .2s}
+.proj-btn:hover svg{transform:translateX(3px)}
+.proj-date{font-size:12px;color:var(--muted);margin-left:auto}
+
+/* ── Stats strip ────────────────────────────────────────── */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:48px 0 0}
+.stat-box{background:var(--surface);padding:28px 20px;text-align:center}
+.stat-num{font-size:2.1rem;font-weight:900;color:var(--accent);line-height:1}
+.stat-lbl{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* ── Skills ─────────────────────────────────────────────── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.skill-icon{font-size:1.6rem;margin-bottom:10px}
+.skill-name{font-size:.95rem;font-weight:800;margin-bottom:6px}
+.skill-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── Timeline ───────────────────────────────────────────── */
+.timeline{border-left:2px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:28px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}
+.tl-date{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.tl-title{font-size:1rem;font-weight:800;margin-bottom:4px}
+.tl-sub{font-size:14px;color:var(--muted)}
+
+/* ── Contact ────────────────────────────────────────────── */
+.contact-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:40px;text-align:center}
+.contact-box h3{font-size:1.6rem;font-weight:900;margin-bottom:12px}
+.contact-box p{color:var(--muted);max-width:48ch;margin:0 auto 28px}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9px;font-weight:700;font-size:15px;border:2px solid var(--line);color:var(--ink);transition:all .2s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+.contact-link.email{background:var(--accent);color:#fff;border-color:var(--accent)}
+.contact-link.email:hover{background:transparent;color:var(--accent)}
+
+/* ── Footer ─────────────────────────────────────────────── */
+footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding:48px 0 56px}
+  .hero-visual{display:none}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-card.featured{flex-direction:column}
+  .proj-card.featured .proj-thumb{width:100%}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .nav-links{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  .stats-strip{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html">Khalil <span>Debaieb</span></a>
+    <div class="nav-links">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn">🌙 Thème</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="hero-role">Data Analyst · Business Intelligence · Data Science</p>
+        <h1 class="hero-title">Mohamed Khalil<br>Debaieb</h1>
+        <p class="hero-lead">Ingénieur informatique diplômé d'ESPRIT, en MBA Data Science &amp; BI à Epitech Nice. Je transforme des données brutes en tableaux de bord et modèles ML utiles à la décision. Disponible pour un stage en France.</p>
+        <div class="hero-ctas">
+          <a class="cta primary" href="#projets">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Voir mes projets
+          </a>
+          <a class="cta secondary" href="mailto:medkhalil.debaieb@gmail.com">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            Me contacter
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 180">
+          <line x1="20" y1="155" x2="300" y2="155" stroke="currentColor" opacity=".2" stroke-width="1.5"/>
+          <rect class="bar-anim" x="30" y="95" width="34" height="60" rx="4"/>
+          <rect class="bar-anim" style="animation-delay:.1s" x="80" y="75" width="34" height="80" rx="4"/>
+          <rect class="bar-anim hi" style="animation-delay:.2s" x="130" y="30" width="34" height="125" rx="4"/>
+          <rect class="bar-anim" style="animation-delay:.3s" x="180" y="65" width="34" height="90" rx="4"/>
+          <rect class="bar-anim" style="animation-delay:.4s" x="230" y="50" width="34" height="105" rx="4"/>
+          <text x="47" y="172" text-anchor="middle" font-size="10" fill="currentColor" opacity=".45">Python</text>
+          <text x="97" y="172" text-anchor="middle" font-size="10" fill="currentColor" opacity=".45">SQL</text>
+          <text x="147" y="172" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6" font-weight="700">Power BI</text>
+          <text x="197" y="172" text-anchor="middle" font-size="10" fill="currentColor" opacity=".45">ML</text>
+          <text x="247" y="172" text-anchor="middle" font-size="10" fill="currentColor" opacity=".45">Flask</text>
+        </svg>
+        <div class="hero-badges">
+          <span class="badge">Scikit-learn</span>
+          <span class="badge">MongoDB</span>
+          <span class="badge">Pandas</span>
+          <span class="badge">ETL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJETS ═════════════════════════════════════════════ -->
+<section class="section" id="projets">
+  <div class="wrap">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Mes projets</h2>
+    <p class="section-sub">Quatre projets concrets mêlant analyse de données, Business Intelligence, Machine Learning et développement d'applications.</p>
+
+    <div class="proj-grid">
+
+      <!-- ── TUNEPS (featured) ────────────────────── -->
+      <article class="proj-card featured" onclick="window.location='projet-tuneps.html'">
+        <div class="proj-thumb">
+          <img src="images/dashboard_acheteur_public.png" alt="Dashboard TUNEPS" onerror="this.parentNode.innerHTML='<div class=proj-thumb-empty>Aperçu à venir</div>'">
+        </div>
+        <div class="proj-body">
+          <p class="proj-category">⭐ Projet de fin d'études · PFE</p>
+          <h3 class="proj-title">TUNEPS – Système d'aide à la décision intelligent pour les marchés publics</h3>
+          <p class="proj-desc">Plateforme décisionnelle complète pour la plateforme nationale d'achats publics tunisienne. Architecture MongoDB → ETL Python → MySQL → Power BI + Flask. Trois espaces (admin, acheteur, fournisseur) avec dashboards Power BI embarqués, modèles ML et chatbot Gemini.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">Power BI</span><span class="proj-tag">Flask</span>
+            <span class="proj-tag">MongoDB</span><span class="proj-tag">Isolation Forest</span>
+            <span class="proj-tag">Random Forest</span><span class="proj-tag">K-Means</span><span class="proj-tag">API Gemini</span>
+          </div>
+          <div class="proj-footer">
+            <a class="proj-btn" href="projet-tuneps.html" onclick="event.stopPropagation()">
+              Voir le détail
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-date">Fév – Juil 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── INSTAGRAM ────────────────────────────── -->
+      <article class="proj-card" onclick="window.location='projet-instagram.html'">
+        <div class="proj-thumb">
+          <div class="proj-thumb-empty" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;font-weight:700;font-size:1rem">Instagram</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-category">Segmentation · Bien-être digital</p>
+          <h3 class="proj-title">Segmentation comportementale des utilisateurs Instagram</h3>
+          <p class="proj-desc">Analyse de 200 000 utilisateurs Instagram : usages (Reels, Feed, Stories), clustering comportemental, corrélation entre intensité d'utilisation, stress et bien-être déclaré.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">K-Means</span>
+            <span class="proj-tag">Pandas</span><span class="proj-tag">Scikit-learn</span>
+          </div>
+          <div class="proj-footer">
+            <a class="proj-btn" href="projet-instagram.html" onclick="event.stopPropagation()">
+              Voir le détail
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-date">Epitech Nice</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── PHARMA ────────────────────────────────── -->
+      <article class="proj-card" onclick="window.location='projet-pharma.html'">
+        <div class="proj-thumb">
+          <div class="proj-thumb-empty" style="background:linear-gradient(135deg,#0f7c3f,#1a9e5a);color:#fff;font-weight:700;font-size:1rem">Pharma</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-category">Prévision · Time Series</p>
+          <h3 class="proj-title">Prévision de consommation pharmaceutique</h3>
+          <p class="proj-desc">Analyse et prévision de la consommation pharmaceutique par groupes ATC à différentes granularités. Intégration de données météorologiques et comparaison de méthodes (ARIMA, Prophet, régression).</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">ARIMA</span>
+            <span class="proj-tag">Prophet</span><span class="proj-tag">Excel</span><span class="proj-tag">MAE / RMSE</span>
+          </div>
+          <div class="proj-footer">
+            <a class="proj-btn" href="projet-pharma.html" onclick="event.stopPropagation()">
+              Voir le détail
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-date">Epitech Nice</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── AIRLINE ───────────────────────────────── -->
+      <article class="proj-card" onclick="window.location='projet-airline.html'">
+        <div class="proj-thumb">
+          <div class="proj-thumb-empty" style="background:linear-gradient(135deg,#1a3a6a,#2a5a8a);color:#fff;font-weight:700;font-size:1rem">✈ Airline</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-category">Classification · ML</p>
+          <h3 class="proj-title">Prédiction de la satisfaction des passagers aériens</h3>
+          <p class="proj-desc">103 904 passagers, 24 variables. Pipeline scikit-learn complet, comparaison Logistic Regression vs Random Forest. Identification des 3 leviers clés : WiFi, embarquement en ligne, confort du siège.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">Random Forest</span>
+            <span class="proj-tag">Logistic Regression</span><span class="proj-tag">Pipeline sklearn</span>
+          </div>
+          <div class="proj-footer">
+            <a class="proj-btn" href="projet-airline.html" onclick="event.stopPropagation()">
+              Voir le détail
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-date">Epitech Nice</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- .proj-grid -->
+
+    <!-- Stats -->
+    <div class="stats-strip">
+      <div class="stat-box"><div class="stat-num">104K+</div><div class="stat-lbl">Appels d'offres analysés</div></div>
+      <div class="stat-box"><div class="stat-num">200K</div><div class="stat-lbl">Utilisateurs segmentés</div></div>
+      <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Modèles ML déployés</div></div>
+      <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl">Projets data complets</div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ COMPÉTENCES ═══════════════════════════════════════════ -->
+<section class="section" id="competences">
+  <div class="wrap">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">Compétences</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Data Analysis</div>
+        <div class="skill-desc">Python, Pandas, NumPy, nettoyage, EDA, visualisation</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📈</div>
+        <div class="skill-name">Business Intelligence</div>
+        <div class="skill-desc">Power BI, dashboards interactifs, KPI, modèles décisionnels</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">Machine Learning</div>
+        <div class="skill-desc">Scikit-learn, classification, clustering, détection d'anomalies</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Bases de données</div>
+        <div class="skill-desc">SQL, MySQL, MongoDB, SQLAlchemy, ETL, data warehousing</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Développement</div>
+        <div class="skill-desc">Flask, Python, Git, Jupyter, Streamlit, Excel avancé</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🌍</div>
+        <div class="skill-name">Langues</div>
+        <div class="skill-desc">Arabe (natif) · Français B2 · Anglais B2</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARCOURS ═══════════════════════════════════════════════ -->
+<section class="section" id="parcours">
+  <div class="wrap">
+    <p class="section-label">Expérience & Formation</p>
+    <h2 class="section-title">Parcours</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">2026 – 2028 · En cours</div>
+        <div class="tl-title">MBA Data Science & Business Intelligence — Epitech Nice</div>
+        <div class="tl-sub">Formation spécialisée en data science, BI et intelligence artificielle appliquée aux entreprises.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Fév – Juil 2026 · Stage PFE</div>
+        <div class="tl-title">Business Intelligence & Data Science — HAICOP, Tunis</div>
+        <div class="tl-sub">Conception et déploiement de la plateforme TUNEPS : ETL, entrepôt de données, dashboards Power BI, modèles ML, application Flask avec chatbot IA.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Juin – Août 2025 · Stage</div>
+        <div class="tl-title">Achats & Opérations e-commerce — Cosmetique.tn, Ariana</div>
+        <div class="tl-sub">Gestion ERP, catalogue PrestaShop, traitement des demandes clients et optimisation des processus d'achat.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022 – 2026</div>
+        <div class="tl-title">Diplôme national d'ingénieur en informatique — ESPRIT</div>
+        <div class="tl-sub">Spécialisation Business Intelligence. Projets académiques en data science, ML et développement logiciel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ════════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h3>Disponible pour un stage en France</h3>
+      <p>Basé à Nice, je cherche un stage en Data / BI / Data Science. N'hésitez pas à me contacter pour discuter d'opportunités.</p>
+      <div class="contact-links">
+        <a class="contact-link email" href="mailto:medkhalil.debaieb@gmail.com">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          medkhalil.debaieb@gmail.com
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/mohamedkhalildebaieb" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="documents/CV_Khalil_Debaieb.pdf" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Télécharger mon CV
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Mohamed Khalil Debaieb · Portfolio Data & BI</div></footer>
+
+<script>
+const btn=document.getElementById('themeBtn');
+const root=document.documentElement;
+function applyTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️ Thème':'🌙 Thème';localStorage.setItem('theme',t);}
+const saved=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+applyTheme(saved);
+btn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+</script>
+</body>
+</html>

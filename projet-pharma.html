@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prévision Pharmaceutique – Khalil Debaieb</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#0f2438;--muted:#53657a;--line:#d6dee8;--accent:#2a5a8a;--accent2:#e0a526;--tag:#e4edf7;--green:#1a7a4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+.navbar .wrap{display:flex;align-items:center;height:60px;gap:16px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:7px;padding:5px 13px;transition:all .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-title{font-size:15px;font-weight:800;color:var(--ink)}
+.theme-btn{margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700}
+.proj-hero{padding:52px 0 36px}
+.proj-hero-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.proj-hero-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
+.proj-hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);background:var(--tag);border-radius:20px;padding:4px 12px}
+.proj-hero-desc{font-size:1rem;color:var(--muted);max-width:72ch;line-height:1.7;margin-bottom:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{background:var(--tag);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--accent)}
+.proj-banner{border-radius:16px;overflow:hidden;height:200px;background:linear-gradient(135deg,#0f7c3f,#1a9e5a);display:flex;align-items:center;justify-content:center;margin:0 0 52px;color:#fff;font-size:3rem}
+.pj-section{padding:44px 0;border-top:1px solid var(--line)}
+.pj-section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.pj-section-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:var(--tag)}
+.pj-section-info h2{font-size:1.4rem;font-weight:900;margin-bottom:6px}
+.pj-section-info p{color:var(--muted);font-size:.95rem;max-width:68ch}
+.explain-block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:20px 0}
+.explain-block h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+.explain-block p{color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:10px}
+.explain-block p:last-child{margin-bottom:0}
+.explain-block ul{color:var(--muted);font-size:.93rem;padding-left:20px;line-height:1.9}
+.pipeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:16px 0}
+.pp{background:var(--tag);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}
+.pa{color:var(--muted);font-size:20px;padding:0 2px}
+.metrics-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mpill{background:var(--tag);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--accent)}
+.mpill.green{background:#e6f4ec;color:var(--green)} :root[data-theme=dark] .mpill.green{background:#0d2b18;color:#5ec98a}
+.code{background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:16px 0}
+.kw{color:#2a5a8a;font-weight:700} :root[data-theme=dark] .kw{color:#6fa8e0}
+.st{color:#1a7a4a} :root[data-theme=dark] .st{color:#5ec98a}
+.cm{color:var(--muted);font-style:italic}
+.gran-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.gran-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.gran-card .icon{font-size:1.6rem;margin-bottom:8px}
+.gran-card .name{font-size:.9rem;font-weight:800;margin-bottom:4px}
+.gran-card .desc{font-size:12px;color:var(--muted)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cmp-table th{background:var(--tag);padding:10px 14px;text-align:left;font-weight:800;border-bottom:1px solid var(--line)}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr.best td{font-weight:700;color:var(--green)}
+footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:600px){.gran-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="wrap">
+    <a class="nav-back" href="index.html"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour</a>
+    <span class="nav-title">Prévision Pharmaceutique</span>
+    <button class="theme-btn" id="themeBtn">🌙 Thème</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<div class="proj-hero">
+  <p class="proj-hero-label">💊 Prévision · Time Series · Rush 2</p>
+  <h1 class="proj-hero-title">Prévision de consommation<br>pharmaceutique</h1>
+  <div class="proj-hero-meta">
+    <span class="meta-pill">🏫 Epitech Nice</span>
+    <span class="meta-pill">📊 4 granularités temporelles</span>
+    <span class="meta-pill">🌦️ Données météo intégrées</span>
+  </div>
+  <p class="proj-hero-desc">Analyse et prévision de la consommation de médicaments par groupes ATC (classification anatomique thérapeutique et chimique), en tenant compte de l'influence des conditions météorologiques. Comparaison de plusieurs méthodes de prévision et construction d'un modèle décisionnel en étoile.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Python</span><span class="hero-tag">Pandas</span><span class="hero-tag">Excel</span>
+    <span class="hero-tag">ARIMA</span><span class="hero-tag">Prophet</span><span class="hero-tag">MAE / RMSE / MAPE</span>
+  </div>
+</div>
+
+<div class="proj-banner">💊</div>
+
+<!-- 1. DONNÉES -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">📋</div>
+    <div class="pj-section-info">
+      <h2>Données et granularités</h2>
+      <p>Données de ventes pharmaceutiques analysées à 4 niveaux de granularité temporelle, enrichies de données météorologiques externes.</p>
+    </div>
+  </div>
+
+  <div class="gran-grid">
+    <div class="gran-card"><div class="icon">🕐</div><div class="name">Horaire</div><div class="desc">Pharma_Ventes_Hourly.csv</div></div>
+    <div class="gran-card"><div class="icon">📅</div><div class="name">Journalier</div><div class="desc">Pharma_Ventes_Daily.csv</div></div>
+    <div class="gran-card"><div class="icon">📆</div><div class="name">Hebdomadaire</div><div class="desc">Pharma_Ventes_Weekly.csv</div></div>
+    <div class="gran-card"><div class="icon">🗓️</div><div class="name">Mensuel</div><div class="desc">Pharma_Ventes_Monthly.csv</div></div>
+  </div>
+
+  <div class="explain-block">
+    <h3>🔍 Qu'est-ce que les groupes ATC ?</h3>
+    <p>La classification ATC (Anatomical Therapeutic Chemical) est le système international de classification des médicaments. Chaque médicament appartient à un groupe selon son action thérapeutique. Cette classification permet d'analyser la consommation par type de pathologie : antibiotiques, cardiovasculaires, respiratoires, etc.</p>
+    <p>Les données météorologiques (température, précipitations, humidité) sont intégrées comme variables exogènes car certains médicaments (antihistaminiques, bronchodilatateurs, anti-inflammatoires) ont une consommation fortement saisonnière liée au climat.</p>
+  </div>
+
+  <div class="pipeline">
+    <span class="pp">CSV Ventes<br><small style="font-weight:400;color:var(--muted)">4 granularités</small></span><span class="pa">→</span>
+    <span class="pp">CSV Météo<br><small style="font-weight:400;color:var(--muted)">meteo.csv</small></span><span class="pa">→</span>
+    <span class="pp">Nettoyage + Fusion<br><small style="font-weight:400;color:var(--muted)">Pandas</small></span><span class="pa">→</span>
+    <span class="pp">EDA + Saisonnalité<br><small style="font-weight:400;color:var(--muted)">Visualisation</small></span><span class="pa">→</span>
+    <span class="pp">Modèles prévision<br><small style="font-weight:400;color:var(--muted)">ARIMA · Prophet</small></span><span class="pa">→</span>
+    <span class="pp">Évaluation<br><small style="font-weight:400;color:var(--muted)">MAE, RMSE, MAPE</small></span>
+  </div>
+</div>
+
+<!-- 2. MODÈLE DÉCISIONNEL -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">🗄️</div>
+    <div class="pj-section-info">
+      <h2>Modèle décisionnel en étoile (Excel)</h2>
+      <p>Structure de données optimisée pour l'analyse multidimensionnelle de la consommation pharmaceutique.</p>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>📐 Architecture du modèle en étoile</h3>
+    <p>Le modèle décisionnel organise les données en une table de faits centrale et plusieurs tables de dimensions, permettant d'analyser la consommation selon plusieurs axes simultanément.</p>
+    <ul>
+      <li><strong>FACT_VENTES :</strong> table centrale avec quantités vendues, montants, identifiants</li>
+      <li><strong>DIM_DATE :</strong> dimension temporelle complète (jour, semaine, mois, trimestre, année, saison)</li>
+      <li><strong>DIM_GROUPE_ATC :</strong> classification ATC des médicaments (groupe, sous-groupe, molécule)</li>
+      <li><strong>DIM_GRANULARITE :</strong> niveau d'agrégation des données</li>
+      <li><strong>ANALYSE_MENSUELLE :</strong> table agrégée pour les analyses de tendance</li>
+      <li><strong>KPI_GROUPES :</strong> indicateurs de performance par groupe ATC</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. MÉTHODES DE PRÉVISION -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">📈</div>
+    <div class="pj-section-info">
+      <h2>Méthodes de prévision comparées</h2>
+      <p>Trois approches testées et évaluées sur les mêmes données de test.</p>
+    </div>
+  </div>
+
+  <table class="cmp-table">
+    <thead>
+      <tr><th>Méthode</th><th>Type</th><th>Avantages</th><th>Métriques</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Moyenne mobile / Lissage exponentiel</td><td>Statistique simple</td>
+        <td>Simple, interprétable, rapide</td>
+        <td>Référence baseline</td>
+      </tr>
+      <tr>
+        <td>ARIMA / SARIMA</td><td>Série temporelle classique</td>
+        <td>Capture l'autocorrélation, gère la saisonnalité</td>
+        <td>MAE, RMSE, MAPE calculés</td>
+      </tr>
+      <tr class="best">
+        <td>✅ Facebook Prophet</td><td>Modèle additif décomposable</td>
+        <td>Gère saisonnalité multiple, variables exogènes (météo), détection de ruptures</td>
+        <td>Meilleures métriques sur données mensuelles</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="explain-block">
+    <h3>📏 Les métriques d'évaluation</h3>
+    <ul>
+      <li><strong>MAE (Mean Absolute Error) :</strong> erreur moyenne absolue, facile à interpréter en unités réelles</li>
+      <li><strong>RMSE (Root Mean Square Error) :</strong> pénalise davantage les grosses erreurs, utile pour détecter les pics de consommation ratés</li>
+      <li><strong>MAPE (Mean Absolute Percentage Error) :</strong> erreur en pourcentage, permet de comparer entre groupes ATC de tailles différentes</li>
+    </ul>
+  </div>
+
+  <div class="code">
+<span class="kw">from</span> prophet <span class="kw">import</span> Prophet
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># Prophet avec régresseurs météorologiques</span>
+model = Prophet(
+    seasonality_mode=<span class="st">'multiplicative'</span>,
+    yearly_seasonality=<span class="st">True</span>,
+    weekly_seasonality=<span class="st">True</span>
+)
+<span class="cm"># Ajout des variables météo comme régresseurs externes</span>
+model.add_regressor(<span class="st">'temperature'</span>)
+model.add_regressor(<span class="st">'precipitation'</span>)
+
+df_prophet = df.rename(columns={<span class="st">'date'</span>: <span class="st">'ds'</span>, <span class="st">'ventes'</span>: <span class="st">'y'</span>})
+model.fit(df_prophet)
+forecast = model.predict(future)
+
+<span class="cm"># Évaluation</span>
+mae = mean_absolute_error(y_test, forecast[<span class="st">'yhat'</span>])
+rmse = mean_squared_error(y_test, forecast[<span class="st">'yhat'</span>], squared=<span class="st">False</span>)
+mape = (abs((y_test - forecast[<span class="st">'yhat'</span>]) / y_test)).mean() * <span class="st">100</span>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill">MAE calculé</span>
+    <span class="mpill">RMSE calculé</span>
+    <span class="mpill">MAPE calculé</span>
+    <span class="mpill green">Données météo intégrées</span>
+  </div>
+</div>
+
+<!-- 4. ANALYSE MÉTÉO -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">🌦️</div>
+    <div class="pj-section-info">
+      <h2>Analyse de l'influence météorologique</h2>
+      <p>Corrélation entre conditions climatiques et consommation de certains groupes ATC.</p>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>🔗 Corrélations identifiées</h3>
+    <ul>
+      <li><strong>Groupe respiratoire :</strong> forte corrélation avec la baisse des températures et l'humidité — hausse de consommation en automne/hiver</li>
+      <li><strong>Antihistaminiques :</strong> pic de consommation au printemps (saison des pollens), corrélé aux jours de faible pluviométrie</li>
+      <li><strong>Anti-douleurs :</strong> légère hausse lors des vagues de chaleur</li>
+      <li><strong>Antibiotiques :</strong> corrélation avec les épidémies saisonnières, amplifiées par le froid humide</li>
+    </ul>
+    <p>Ces corrélations permettent à Prophet d'améliorer ses prévisions en anticipant les pics de consommation avant qu'ils se produisent, ce qui est crucial pour la gestion des stocks pharmaceutiques.</p>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<footer><div class="wrap"><a href="index.html" style="color:var(--accent);font-weight:700">← Retour au portfolio</a> &nbsp;·&nbsp; © 2026 Mohamed Khalil Debaieb</div></footer>
+
+<script>
+const btn=document.getElementById('themeBtn'),root=document.documentElement;
+function applyTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️ Thème':'🌙 Thème';localStorage.setItem('theme',t);}
+applyTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+</script>
+</body>
+</html>

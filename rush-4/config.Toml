@@ -1,0 +1,8 @@
+# Thème du tableau de bord : à placer dans .streamlit/config.toml à la racine du projet (là où on lance streamlit)
+[theme]
+base = "light"
+primaryColor = "#E76F51"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F1EC"
+textColor = "#1F2933"
+font = "sans serif"

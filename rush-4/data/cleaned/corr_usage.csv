@@ -1,0 +1,11 @@
+variable,r_stress,r_bonheur
+daily_active_minutes_instagram,0.8406,-0.3611
+sessions_per_day,0.704,-0.3099
+time_on_feed_per_day,0.8243,-0.353
+time_on_reels_per_day,0.7967,-0.3419
+time_on_explore_per_day,0.75,-0.3226
+time_on_messages_per_day,0.7722,-0.3307
+reels_watched_per_day,0.6734,-0.2914
+stories_viewed_per_day,0.8176,-0.346
+posts_created_per_week,0.4037,-0.1438
+ads_viewed_per_day,0.7569,-0.326

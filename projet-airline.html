@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airline Satisfaction – Khalil Debaieb</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#0f2438;--muted:#53657a;--line:#d6dee8;--accent:#2a5a8a;--accent2:#e0a526;--tag:#e4edf7;--green:#1a7a4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+.navbar .wrap{display:flex;align-items:center;height:60px;gap:16px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:7px;padding:5px 13px;transition:all .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-title{font-size:15px;font-weight:800;color:var(--ink)}
+.theme-btn{margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700}
+.proj-hero{padding:52px 0 36px}
+.proj-hero-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.proj-hero-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
+.proj-hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);background:var(--tag);border-radius:20px;padding:4px 12px}
+.proj-hero-desc{font-size:1rem;color:var(--muted);max-width:72ch;line-height:1.7;margin-bottom:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{background:var(--tag);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--accent)}
+.proj-banner{border-radius:16px;overflow:hidden;height:200px;background:linear-gradient(135deg,#1a3a6a,#2a5a8a);display:flex;align-items:center;justify-content:center;margin:0 0 52px;color:#fff;font-size:3rem}
+.pj-section{padding:44px 0;border-top:1px solid var(--line)}
+.pj-section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.pj-section-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:var(--tag)}
+.pj-section-info h2{font-size:1.4rem;font-weight:900;margin-bottom:6px}
+.pj-section-info p{color:var(--muted);font-size:.95rem;max-width:68ch}
+.explain-block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:20px 0}
+.explain-block h3{font-size:1rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.explain-block p{color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:10px}
+.explain-block p:last-child{margin-bottom:0}
+.explain-block ul{color:var(--muted);font-size:.93rem;padding-left:20px;line-height:1.9}
+.pipeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:16px 0}
+.pp{background:var(--tag);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}
+.pa{color:var(--muted);font-size:20px;padding:0 2px}
+.metrics-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mpill{display:inline-flex;align-items:center;background:var(--tag);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--accent)}
+.mpill.green{background:#e6f4ec;color:var(--green)} :root[data-theme=dark] .mpill.green{background:#0d2b18;color:#5ec98a}
+.code{background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:16px 0}
+.kw{color:#2a5a8a;font-weight:700} :root[data-theme=dark] .kw{color:#6fa8e0}
+.st{color:#1a7a4a} :root[data-theme=dark] .st{color:#5ec98a}
+.cm{color:var(--muted);font-style:italic}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.cmp-table th{background:var(--tag);padding:10px 14px;text-align:left;font-weight:800;border-bottom:1px solid var(--line)}
+.cmp-table td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table tr.best td{font-weight:700;color:var(--green)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.feat-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.feat-card .num{font-size:1.6rem;font-weight:900;color:var(--accent);margin-bottom:4px}
+.feat-card .lbl{font-size:12px;color:var(--muted)}
+footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:999;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:88vh;border-radius:10px}
+#lb-close{position:fixed;top:16px;right:20px;color:#fff;background:rgba(255,255,255,.12);border:none;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="lb"><button id="lb-close">✕</button><img id="lb-img" src="" alt=""></div>
+
+<nav class="navbar">
+  <div class="wrap">
+    <a class="nav-back" href="index.html"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour</a>
+    <span class="nav-title">Airline Satisfaction</span>
+    <button class="theme-btn" id="themeBtn">🌙 Thème</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<div class="proj-hero">
+  <p class="proj-hero-label">✈ Classification · Machine Learning</p>
+  <h1 class="proj-hero-title">Prédiction de la satisfaction<br>des passagers aériens</h1>
+  <div class="proj-hero-meta">
+    <span class="meta-pill">🏫 Epitech Nice</span>
+    <span class="meta-pill">📊 103 904 passagers</span>
+    <span class="meta-pill">🔧 Scikit-learn Pipeline</span>
+  </div>
+  <p class="proj-hero-desc">Une compagnie aérienne européenne souhaite identifier automatiquement les passagers insatisfaits avant qu'ils ne partagent leur avis négatif. J'ai construit un pipeline ML complet pour prédire la satisfaction à partir de 24 variables, et identifier les 3 leviers d'action prioritaires.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Python</span><span class="hero-tag">Pandas</span><span class="hero-tag">Scikit-learn</span>
+    <span class="hero-tag">Random Forest</span><span class="hero-tag">Logistic Regression</span><span class="hero-tag">Pipeline</span>
+  </div>
+</div>
+
+<div class="proj-banner">✈</div>
+
+<!-- 1. DONNÉES -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">📋</div>
+    <div class="pj-section-info">
+      <h2>Données et contexte</h2>
+      <p>Dataset d'une compagnie aérienne européenne avec 103 904 passagers et 24 variables.</p>
+    </div>
+  </div>
+
+  <div class="feat-grid">
+    <div class="feat-card"><div class="num">103 904</div><div class="lbl">Passagers (train set)</div></div>
+    <div class="feat-card"><div class="num">24</div><div class="lbl">Variables</div></div>
+    <div class="feat-card"><div class="num">56,7%</div><div class="lbl">Insatisfaits (classe maj.)</div></div>
+  </div>
+
+  <div class="explain-block">
+    <h3>📊 Les 24 variables du dataset</h3>
+    <ul>
+      <li><strong>Profil passager :</strong> âge, genre, type de client (fidèle / occasionnel), type de voyage (affaires / loisir), classe (éco, éco+, business)</li>
+      <li><strong>14 notes de service (1–5) :</strong> WiFi embarqué, horaires, réservation en ligne, localisation porte, restauration, embarquement, confort siège, divertissement, service à bord, espace jambes, bagages, enregistrement, service en vol, propreté</li>
+      <li><strong>Variables de retard :</strong> retard au départ et à l'arrivée (en minutes)</li>
+      <li><strong>Variable cible :</strong> <code>satisfaction</code> → "satisfied" ou "neutral or dissatisfied"</li>
+    </ul>
+    <p style="margin-top:10px"><strong>Point important :</strong> les notes à zéro ne sont pas des erreurs — elles correspondent à des non-réponses (passager n'a pas utilisé le service). Elles sont traitées différemment des valeurs manquantes.</p>
+  </div>
+</div>
+
+<!-- 2. PIPELINE ML -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">⚙️</div>
+    <div class="pj-section-info">
+      <h2>Pipeline Machine Learning</h2>
+      <p>Pipeline scikit-learn complet, de la préparation des données à l'évaluation finale.</p>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <span class="pp">CSV train<br><small style="font-weight:400;color:var(--muted)">103 904 lignes</small></span><span class="pa">→</span>
+    <span class="pp">Imputation<br><small style="font-weight:400;color:var(--muted)">Médiane (Arrival Delay)</small></span><span class="pa">→</span>
+    <span class="pp">Encodage<br><small style="font-weight:400;color:var(--muted)">OneHotEncoder</small></span><span class="pa">→</span>
+    <span class="pp">Mise à l'échelle<br><small style="font-weight:400;color:var(--muted)">StandardScaler</small></span><span class="pa">→</span>
+    <span class="pp">Modèle<br><small style="font-weight:400;color:var(--muted)">LR / RF</small></span><span class="pa">→</span>
+    <span class="pp">Évaluation<br><small style="font-weight:400;color:var(--muted)">Accuracy, AUC-ROC</small></span>
+  </div>
+
+  <div class="code">
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.compose <span class="kw">import</span> ColumnTransformer
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler, OneHotEncoder
+<span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+
+<span class="cm"># Préprocesseur : colonnes numériques et catégorielles séparées</span>
+preprocessor = ColumnTransformer([
+    (<span class="st">'num'</span>, Pipeline([
+        (<span class="st">'imp'</span>, SimpleImputer(strategy=<span class="st">'median'</span>)),  <span class="cm"># 310 valeurs manquantes</span>
+        (<span class="st">'scl'</span>, StandardScaler())
+    ]), numeric_features),
+    (<span class="st">'cat'</span>, OneHotEncoder(handle_unknown=<span class="st">'ignore'</span>), categorical_features)
+])
+
+<span class="cm"># Pipeline complet Random Forest</span>
+pipeline_rf = Pipeline([
+    (<span class="st">'prep'</span>, preprocessor),
+    (<span class="st">'clf'</span>, RandomForestClassifier(n_estimators=<span class="st">200</span>, random_state=<span class="st">42</span>, n_jobs=<span class="st">-1</span>))
+])
+pipeline_rf.fit(X_train, y_train)
+  </div>
+</div>
+
+<!-- 3. COMPARAISON MODÈLES -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">🏆</div>
+    <div class="pj-section-info">
+      <h2>Comparaison des modèles</h2>
+      <p>Trois modèles comparés, du plus simple au plus performant.</p>
+    </div>
+  </div>
+
+  <table class="cmp-table">
+    <thead>
+      <tr><th>Modèle</th><th>Accuracy</th><th>Avantages</th><th>Limites</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>DummyClassifier (baseline)</td><td>56,7%</td>
+        <td>Référence minimale</td><td>Prédit toujours la classe majoritaire, inutilisable</td>
+      </tr>
+      <tr>
+        <td>Logistic Regression</td><td>~87%</td>
+        <td>Interprétable, rapide à entraîner, coefficients lisibles</td>
+        <td>Frontière de décision linéaire, moins adapté aux interactions complexes</td>
+      </tr>
+      <tr class="best">
+        <td>✅ Random Forest (retenu)</td><td>~96%</td>
+        <td>Capture les non-linéarités, robuste au bruit, feature importance</td>
+        <td>Moins interprétable directement, plus lent</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="explain-block">
+    <h3>🔍 Pourquoi le Random Forest est retenu ?</h3>
+    <p>La Logistic Regression suppose une relation linéaire entre les features et la probabilité de satisfaction. Or, les interactions entre variables (ex : un passager en classe business sera satisfait même si le WiFi est mauvais) sont non linéaires. Le Random Forest capture naturellement ces interactions.</p>
+    <p>Le gain de ~9 points d'accuracy (87% → 96%) est significatif dans un contexte où la compagnie veut cibler correctement les passagers insatisfaits avant qu'ils publient un avis négatif.</p>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill green">Random Forest : ~96% accuracy</span>
+    <span class="mpill">AUC-ROC score élevé</span>
+    <span class="mpill">Confusion matrix analysée</span>
+    <span class="mpill">Feature importance calculée</span>
+  </div>
+</div>
+
+<!-- 4. RÉSULTATS -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">💡</div>
+    <div class="pj-section-info">
+      <h2>Résultats et leviers d'action</h2>
+      <p>Les 3 variables les plus importantes identifiées par le Random Forest.</p>
+    </div>
+  </div>
+
+  <div class="feat-grid">
+    <div class="feat-card"><div class="num" style="font-size:2rem">📶</div><div class="lbl" style="font-size:13px;font-weight:700;margin-top:4px">WiFi embarqué</div><div class="lbl">1er levier de satisfaction</div></div>
+    <div class="feat-card"><div class="num" style="font-size:2rem">📱</div><div class="lbl" style="font-size:13px;font-weight:700;margin-top:4px">Embarquement en ligne</div><div class="lbl">2ème levier</div></div>
+    <div class="feat-card"><div class="num" style="font-size:2rem">💺</div><div class="lbl" style="font-size:13px;font-weight:700;margin-top:4px">Confort du siège</div><div class="lbl">3ème levier</div></div>
+  </div>
+
+  <div class="explain-block">
+    <h3>📋 Ce que ces résultats signifient pour la compagnie</h3>
+    <p>Le WiFi embarqué est le premier déterminant de satisfaction, devant même le confort du siège. Les passagers en voyage d'affaires (qui représentent une grande partie des clients premium) accordent une importance extrême à la connectivité. Améliorer la qualité du WiFi aurait un impact direct sur le score de satisfaction global.</p>
+    <p>L'embarquement en ligne arrive en deuxième position : un processus d'embarquement numérique fluide (application mobile, notifications, gates digitales) est perçu comme un indicateur de modernité et fiabilité de la compagnie.</p>
+    <ul>
+      <li><strong>Passagers fidèles en classe business :</strong> très sensibles au WiFi et au service en vol</li>
+      <li><strong>Passagers occasionnels en économique :</strong> plus sensibles aux retards et au confort du siège</li>
+      <li><strong>Voyages d'affaires :</strong> taux de satisfaction plus élevé que les loisirs (meilleure classe, services inclus)</li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<footer><div class="wrap"><a href="index.html" style="color:var(--accent);font-weight:700">← Retour au portfolio</a> &nbsp;·&nbsp; © 2026 Mohamed Khalil Debaieb</div></footer>
+
+<script>
+const btn=document.getElementById('themeBtn'),root=document.documentElement;
+function applyTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️ Thème':'🌙 Thème';localStorage.setItem('theme',t);}
+applyTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+</script>
+</body>
+</html>

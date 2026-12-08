@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TUNEPS – Khalil Debaieb</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#0f2438;--muted:#53657a;--line:#d6dee8;--accent:#2a5a8a;--accent2:#e0a526;--tag:#e4edf7;--green:#1a7a4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* navbar */
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+.navbar .wrap{display:flex;align-items:center;height:60px;gap:16px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:7px;padding:5px 13px;transition:all .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-title{font-size:15px;font-weight:800;color:var(--ink)}
+.theme-btn{margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;transition:all .2s}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
+
+/* hero projet */
+.proj-hero{padding:52px 0 40px}
+.proj-hero-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.proj-hero-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
+.proj-hero-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);background:var(--tag);border-radius:20px;padding:4px 12px}
+.proj-hero-desc{font-size:1rem;color:var(--muted);max-width:72ch;line-height:1.7;margin-bottom:32px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{background:var(--tag);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--accent)}
+
+/* hero banner */
+.proj-banner{border-radius:16px;overflow:hidden;aspect-ratio:21/9;background:var(--tag);margin:0 0 56px}
+.proj-banner img{width:100%;height:100%;object-fit:cover}
+.proj-banner-empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;height:100%}
+
+/* section */
+.pj-section{padding:48px 0;border-top:1px solid var(--line)}
+.pj-section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.pj-section-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.icon-bi{background:#e4edf7} :root[data-theme=dark] .icon-bi{background:#1b3148}
+.icon-ml{background:#e6f4ec} :root[data-theme=dark] .icon-ml{background:#0d2b18}
+.icon-bot{background:#fef3e2} :root[data-theme=dark] .icon-bot{background:#2b1f00}
+.icon-arch{background:#f0eeff} :root[data-theme=dark] .icon-arch{background:#1a1540}
+.pj-section-info h2{font-size:1.4rem;font-weight:900;margin-bottom:6px}
+.pj-section-info p{color:var(--muted);font-size:.95rem;max-width:68ch}
+
+/* image grid */
+.img-grid{display:grid;gap:16px}
+.img-grid.cols2{grid-template-columns:repeat(2,1fr)}
+.img-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.img-grid.cols4{grid-template-columns:repeat(4,1fr)}
+.img-item{border-radius:12px;overflow:hidden;background:var(--tag);cursor:zoom-in;border:1.5px solid var(--line);transition:box-shadow .2s,border-color .2s}
+.img-item:hover{box-shadow:0 6px 24px rgba(0,0,0,.1);border-color:var(--accent)}
+.img-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .35s}
+.img-item:hover img{transform:scale(1.04)}
+.img-item-label{padding:8px 12px;font-size:12px;color:var(--muted);font-weight:600;background:var(--surface);border-top:1px solid var(--line)}
+.img-item.empty{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;cursor:default;font-size:13px;color:var(--muted);border-style:dashed}
+.img-item.empty::after{content:"Capture à venir"}
+
+/* explanation block */
+.explain-block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin:24px 0}
+.explain-block h3{font-size:1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.explain-block p{color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:12px}
+.explain-block p:last-child{margin-bottom:0}
+.explain-block ul{color:var(--muted);font-size:.93rem;padding-left:20px;line-height:1.9}
+
+/* step list */
+.steps{display:flex;flex-direction:column;gap:0;margin:20px 0}
+.step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;margin-top:2px}
+.step-body h4{font-size:.95rem;font-weight:800;margin-bottom:4px}
+.step-body p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* code block */
+.code{background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:16px 0;color:var(--ink)}
+.kw{color:#2a5a8a;font-weight:700} :root[data-theme=dark] .kw{color:#6fa8e0}
+.st{color:#1a7a4a} :root[data-theme=dark] .st{color:#5ec98a}
+.cm{color:var(--muted);font-style:italic}
+
+/* pill metrics */
+.metrics-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mpill{display:inline-flex;align-items:center;gap:6px;background:var(--tag);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--accent)}
+.mpill.green{background:#e6f4ec;color:var(--green)} :root[data-theme=dark] .mpill.green{background:#0d2b18;color:#5ec98a}
+.mpill.gold{background:#fef3e2;color:#a07000} :root[data-theme=dark] .mpill.gold{background:#2b1f00;color:#f0bb45}
+
+/* pipeline */
+.pipeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:16px 0}
+.pp{background:var(--tag);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}
+.pa{color:var(--muted);font-size:20px;padding:0 2px}
+
+/* roles grid */
+.roles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.role-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;transition:box-shadow .2s,border-color .2s}
+.role-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.08);border-color:var(--accent)}
+.role-icon{font-size:1.5rem;margin-bottom:10px}
+.role-name{font-size:1rem;font-weight:800;margin-bottom:6px}
+.role-desc{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* lightbox */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:999;align-items:center;justify-content:center;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:lbin .2s ease}
+@keyframes lbin{from{opacity:0;transform:scale(.94)}}
+#lb-close{position:fixed;top:16px;right:20px;color:#fff;background:rgba(255,255,255,.12);border:none;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* responsive */
+@media(max-width:720px){
+  .img-grid.cols2,.img-grid.cols3,.img-grid.cols4{grid-template-columns:1fr}
+  .roles-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="lb"><button id="lb-close">✕</button><img id="lb-img" src="" alt=""></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="wrap">
+    <a class="nav-back" href="index.html">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Retour
+    </a>
+    <span class="nav-title">TUNEPS</span>
+    <button class="theme-btn" id="themeBtn">🌙 Thème</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ── HERO ── -->
+<div class="proj-hero">
+  <p class="proj-hero-label">⭐ Projet de fin d'études · PFE · HAICOP</p>
+  <h1 class="proj-hero-title">TUNEPS – Système d'aide à la décision<br>intelligent pour les marchés publics</h1>
+  <div class="proj-hero-meta">
+    <span class="meta-pill">📅 Fév – Juil 2026</span>
+    <span class="meta-pill">🏢 HAICOP, Tunis</span>
+    <span class="meta-pill">🔧 PFE ESPRIT </span>
+  </div>
+  <p class="proj-hero-desc">Conception Et Réalisation d'une Plateforme Intelligente d'Aide A La Décision Pour Les Marchés Publics </p>
+  <div class="hero-tags">
+    <span class="hero-tag">Python</span><span class="hero-tag">Pandas</span><span class="hero-tag">Power BI</span>
+    <span class="hero-tag">Flask</span><span class="hero-tag">MongoDB</span><span class="hero-tag">MySQL</span>
+    <span class="hero-tag">Power Service</span><span class="hero-tag">CSS</span>
+    <span class="hero-tag">JUPYTER</span><span class="hero-tag">API Gemini</span><span class="hero-tag">HTML</span>
+  </div>
+</div>
+
+<!-- banner -->
+<div class="proj-banner">
+  <img src="images/Présentation Technologie IA.png" alt="TUNEPS dashboard" onerror="this.parentNode.innerHTML='<div class=proj-banner-empty>Aperçu de la plateforme</div>'">
+</div>
+
+<!-- ── VIDÉO DÉMO ── -->
+<div style="margin:0 0 56px">
+  <h3 style="font-size:1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+    <span style="background:#fef3e2;border-radius:8px;padding:4px 8px">▶</span> Démonstration vidéo
+  </h3>
+  <div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid var(--line)">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%;height:100%;display:block;object-fit:contain"
+      aria-label="Démonstration de la plateforme TUNEPS">
+      <source src="videos/demo-tuneps.mp4.mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     1. ARCHITECTURE
+════════════════════════════════════════════════════ -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon icon-arch">🏗️</div>
+    <div class="pj-section-info">
+      <h2>Architecture du système</h2>
+      <p>Pipeline de données en 4 couches, de la source MongoDB jusqu'aux interfaces utilisateurs.</p>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <span class="pp">🍃 MongoDB<br><small style="font-weight:400;color:var(--muted)">Données JSON TUNEPS</small></span><span class="pa">→</span>
+    <span class="pp">⚙️ ETL Python<br><small style="font-weight:400;color:var(--muted)">Pandas · PyMongo · SQLAlchemy</small></span><span class="pa">→</span>
+    <span class="pp">🗄️ MySQL Data Warehouse<br><small style="font-weight:400;color:var(--muted)">tuneps_dw · Tables en étoile</small></span><span class="pa">→</span>
+    <span class="pp">📊 Power BI + Flask<br><small style="font-weight:400;color:var(--muted)">Dashboards · ML · Chatbot</small></span>
+  </div>
+
+  <div class="explain-block">
+    <h3>🔍 Pourquoi cette architecture ?</h3>
+    <p>TUNEPS stocke ses données sous forme de documents JSON dans MongoDB (format OCDS – Open Contracting Data Standard). La première étape consiste à extraire ces données avec PyMongo, les nettoyer et les transformer avec Pandas, puis les charger dans un entrepôt MySQL structuré en schéma en étoile (fait_appels_offres, fait_attributions, dim_fournisseurs, dim_dates…).</p>
+    <p>Ce data warehouse sert de base unique pour les 3 notebooks ML, les 6 dashboards Power BI et l'application Flask — garantissant cohérence et performance.</p>
+  </div>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-icon">👨‍💼</div>
+      <div class="role-name">Espace Administrateur</div>
+      <div class="role-desc">Vue globale de la plateforme, gestion des utilisateurs par rôle, dashboard KPI et détection automatique des appels d'offres suspects via Isolation Forest.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🏛️</div>
+      <div class="role-name">Acheteur Public</div>
+      <div class="role-desc">2 dashboards Power BI sur ses propres marchés, prédiction de la probabilité d'attribution d'un appel d'offres, et segmentation par K-Means en 3 profils comportementaux.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🏭</div>
+      <div class="role-name">Fournisseur</div>
+      <div class="role-desc">2 dashboards Power BI, score de performance IPC (0–100), benchmark par rapport à son cluster de fournisseurs similaires et recommandations personnalisées.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-icon">🤖</div>
+      <div class="role-name">Chatbot Gemini</div>
+      <div class="role-desc">Assistant contextuel intégré à Flask qui répond aux questions sur les dashboards et les modèles ML, avec une réponse adaptée au profil connecté.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     2. POWER BI
+════════════════════════════════════════════════════ -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon icon-bi">📊</div>
+    <div class="pj-section-info">
+      <h2>Partie Power BI — 6 dashboards</h2>
+      <p>Chaque profil dispose de ses propres tableaux de bord, embarqués dans l'application Flask via l'API d'intégration Power BI.</p>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>💡 Comment fonctionnent les dashboards ?</h3>
+    <p>Les dashboards Power BI sont connectés directement au data warehouse MySQL. Ils se rafraîchissent à chaque mise à jour de l'ETL. L'intégration dans Flask se fait via l'API Power BI Embedded, ce qui permet d'afficher un rapport personnalisé selon l'utilisateur connecté — un acheteur voit uniquement ses propres marchés, un fournisseur voit uniquement ses propres données.</p>
+    <ul>
+      <li><strong>Admin :</strong> KPIs globaux, répartition par méthode de passation, évolution temporelle, top acheteurs et fournisseurs, carte des marchés suspects.</li>
+      <li><strong>Acheteur :</strong> Dashboard 1 — vue d'ensemble de ses appels d'offres. Dashboard 2 — analyse détaillée par catégorie et par période.</li>
+      <li><strong>Fournisseur :</strong> Dashboard 1 — historique des marchés gagnés. Dashboard 2 — évolution annuelle et benchmark sectoriel.</li>
+    </ul>
+  </div>
+
+   <!-- page d'accueil -->
+  <h3 style="margin:28px 0 14px;font-size:1rem;font-weight:800">Interface — Administrateur</h3>
+  <div class="img-grid cols2">
+    <div class="img-item">
+      <img src="images/Présentation Technologie IA (1).png" alt="Page d'accueil">
+      <div class="img-item-label">Interface pour la page d'accueil</div>
+    </div>
+  </div>
+</div>
+  <!-- acheteur dashboards -->
+  <h3 style="margin-bottom:14px;font-size:1rem;font-weight:800">Dashboards — Acheteur Public</h3>
+  <div class="img-grid cols2">
+    <div class="img-item">
+      <img src="images/dashboard_acheteur_public.png" alt="Dashboard acheteur 1">
+      <div class="img-item-label">Dashboard 1 — Vue d'ensemble</div>
+    </div>
+    <div class="img-item">
+      <img src="images/dashboard_acheteur_public 2.jpg" alt="Dashboard acheteur 2">
+      <div class="img-item-label">Dashboard 2 — Analyse détaillée</div>
+    </div>
+  </div>
+
+  <!-- fournisseur dashboards -->
+  <h3 style="margin:28px 0 14px;font-size:1rem;font-weight:800">Dashboards — Fournisseur</h3>
+  <div class="img-grid cols2">
+    <div class="img-item">
+      <img src="images/dashboard_fournisseur.png" alt="Dashboard fournisseur 1">
+      <div class="img-item-label">Dashboard 1 — Marchés gagnés</div>
+    </div>
+    <div class="img-item">
+      <img src="images/dashboard_fournisseur2.png" alt="Dashboard fournisseur 2">
+      <div class="img-item-label">Dashboard 2 — Évolution annuelle</div>
+    </div>
+  </div>
+
+  <!-- admin interface -->
+  <h3 style="margin:28px 0 14px;font-size:1rem;font-weight:800">Interface — Administrateur</h3>
+  <div class="img-grid cols2">
+    <div class="img-item">
+      <img src="images/page%20d%27admin.png" alt="Page admin">
+      <div class="img-item-label">Espace administrateur</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     3. MACHINE LEARNING
+════════════════════════════════════════════════════ -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon icon-ml">🤖</div>
+    <div class="pj-section-info">
+      <h2>Partie Machine Learning — 3 modèles</h2>
+      <p>Trois modèles développés dans des notebooks Jupyter distincts, puis intégrés à Flask pour des prédictions en temps réel.</p>
+    </div>
+  </div>
+
+  <!-- MODEL 1 : Isolation Forest -->
+  <div class="explain-block">
+    <h3>🔴 Modèle 1 — Isolation Forest (Administrateur)</h3>
+    <p><strong>Objectif :</strong> détecter automatiquement les appels d'offres suspects sur 104 766 marchés publics. Les anomalies peuvent être des durées trop courtes, des montants aberrants, une absence totale de fournisseurs ou des processus non conformes.</p>
+    <p><strong>Comment ça marche :</strong> l'Isolation Forest isole chaque point en effectuant des coupures aléatoires dans l'espace des features. Les anomalies sont "isolées" plus rapidement (moins de coupures nécessaires) que les points normaux. Le modèle est non supervisé — il ne nécessite pas d'étiquettes.</p>
+    <ul>
+      <li>15 features : durée de l'appel, nombre de lots, montants (sum, max, mean), transformées log, nombre de fournisseurs, méthode de passation encodée…</li>
+      <li>Résultat : <strong>5 239 appels d'offres suspects</strong> identifiés (5% du dataset)</li>
+    </ul>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill">104 766 appels d'offres</span>
+    <span class="mpill">n_estimators = 200</span>
+    <span class="mpill">contamination = 5%</span>
+    <span class="mpill green">5 239 anomalies détectées</span>
+  </div>
+
+  <div class="img-grid cols2" style="margin:16px 0 32px">
+    <div class="img-item">
+      <img src="images/ML_Anomalie.png" alt="Résultats Isolation Forest">
+      <div class="img-item-label">Résultats Isolation Forest</div>
+    </div>
+    <div class="img-item empty"></div>
+  </div>
+
+  <div class="code">
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> IsolationForest
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler, LabelEncoder
+
+<span class="cm"># 15 features après feature engineering</span>
+feature_cols = [
+    <span class="st">'tender_duration_days'</span>, <span class="st">'duration_squared'</span>, <span class="st">'lot_count'</span>,
+    <span class="st">'lot_count_log'</span>, <span class="st">'lot_amount_sum'</span>, <span class="st">'total_amount_log'</span>,
+    <span class="st">'lot_amount_max'</span>, <span class="st">'mean_lot_amount'</span>, <span class="st">'num_suppliers'</span>,
+    <span class="st">'has_award'</span>, <span class="st">'suppliers_lots_interaction'</span>,
+    <span class="st">'procurementMethod_encoded'</span>, <span class="st">'procurementMethodDetails_encoded'</span>,
+    <span class="st">'mainProcurementCategory_encoded'</span>, <span class="st">'awardCriteria_encoded'</span>
+]
+X_scaled = StandardScaler().fit_transform(df[feature_cols])
+
+iso_forest = IsolationForest(
+    n_estimators=<span class="st">200</span>, contamination=<span class="st">0.05</span>,
+    random_state=<span class="st">42</span>, n_jobs=<span class="st">-1</span>
+)
+df[<span class="st">'anomaly_score'</span>] = iso_forest.fit_predict(X_scaled)  <span class="cm"># -1 = suspect</span>
+df[<span class="st">'anomaly_decision'</span>] = iso_forest.decision_function(X_scaled)
+<span class="cm"># → 5 239 suspects détectés sur 104 766 appels d'offres</span>
+  </div>
+
+  <!-- MODEL 2 : Random Forest + K-Means acheteur -->
+  <div class="explain-block" style="margin-top:32px">
+    <h3>🌲 Modèle 2 — Random Forest (Acheteur Public)</h3>
+    <p><strong>Objectif :</strong> prédire la probabilité qu'un appel d'offres aboutisse à une attribution. Cela aide l'acheteur à identifier les appels d'offres à risque avant leur publication.</p>
+    <p><strong>Comment ça marche :</strong> le Random Forest entraîne un ensemble d'arbres de décision sur les données historiques des attributions. Chaque arbre vote, et la majorité décide. La variable cible est binaire : <code>has_award = 0</code> (pas d'attribution) ou <code>1</code> (attribution obtenue).</p>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill">Classification binaire</span>
+    <span class="mpill">n_estimators = 200</span>
+    <span class="mpill green">AUC-ROC score élevé</span>
+    <span class="mpill">Métriques : Accuracy, Precision, Recall</span>
+  </div>
+
+  <div class="img-grid cols2" style="margin:16px 0 32px">
+    <div class="img-item">
+      <img src="images/ML_acheteur_public.png" alt="Random Forest acheteur">
+      <div class="img-item-label">Résultats Random Forest</div>
+    </div>
+    <div class="img-item">
+      <img src="notebooks/acheteur.png" alt="K-Means acheteurs">
+      <div class="img-item-label">K-Means — Segmentation acheteurs</div>
+    </div>
+  </div>
+
+  <!-- MODEL 3 : K-Means fournisseur + IPC -->
+  <div class="explain-block" style="margin-top:8px">
+    <h3>🔵 Modèle 3 — K-Means + IPC (Fournisseur)</h3>
+    <p><strong>Objectif :</strong> segmenter les 11 030 fournisseurs en groupes homogènes et calculer un Indice de Performance Composite (IPC) de 0 à 100 pour chacun.</p>
+    <p><strong>Segmentation K-Means (K=3) :</strong> les fournisseurs sont regroupés selon 6 variables — nombre de marchés gagnés, montant total, montant moyen, diversité des catégories, nombre d'acheteurs distincts et délai moyen de réponse. Le nombre de clusters K=3 est déterminé par la méthode du coude.</p>
+    <p><strong>IPC — Indice de Performance Composite :</strong> score pondéré normalisé calculé à partir des mêmes variables. Chaque fournisseur est ensuite comparé à la moyenne de son cluster (benchmarking) et reçoit des recommandations personnalisées générées automatiquement.</p>
+    <ul>
+      <li>Cluster <span style="color:#1a7a4a;font-weight:700">Bon</span> : fournisseurs à fort volume et gros montants</li>
+      <li>Cluster <span style="color:#a07000;font-weight:700">Moyen</span> : fournisseurs réguliers mais à faible valeur</li>
+      <li>Cluster <span style="color:#b53a2a;font-weight:700">Risqué</span> : fournisseurs avec peu de marchés ou inactifs</li>
+    </ul>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill">11 030 fournisseurs</span>
+    <span class="mpill">K = 3 clusters</span>
+    <span class="mpill gold">IPC : 0 à 100</span>
+    <span class="mpill">Benchmarking par cluster</span>
+  </div>
+
+  <div class="code">
+<span class="kw">def</span> compute_ipc(row, max_vals):
+    <span class="cm"># Normalisation 0–1, pondération par métier</span>
+    weights = {
+        <span class="st">'nb_marches'</span>: <span class="st">0.20</span>, <span class="st">'montant_total'</span>: <span class="st">0.40</span>,
+        <span class="st">'nb_categories'</span>: <span class="st">0.15</span>, <span class="st">'nb_acheteurs'</span>: <span class="st">0.15</span>,
+        <span class="st">'delai_inv'</span>: <span class="st">0.10</span>   <span class="cm"># délai inverse : plus court = meilleur</span>
+    }
+    score = sum(norm[k] * weights[k] <span class="kw">for</span> k <span class="kw">in</span> weights)
+    <span class="kw">return</span> round(score * <span class="st">100</span>, <span class="st">1</span>)
+
+<span class="cm"># K-Means avec méthode du coude pour choisir K=3</span>
+kmeans = KMeans(n_clusters=<span class="st">3</span>, random_state=<span class="st">42</span>, n_init=<span class="st">10</span>)
+df[<span class="st">'cluster'</span>] = kmeans.fit_predict(X_scaled)
+df[<span class="st">'ipc'</span>] = df.apply(<span class="kw">lambda</span> row: compute_ipc(row, max_vals), axis=<span class="st">1</span>)
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     4. CHATBOT GEMINI
+════════════════════════════════════════════════════ -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon icon-bot">💬</div>
+    <div class="pj-section-info">
+      <h2>Partie Chatbot — API Gemini</h2>
+      <p>Assistant conversationnel contextuel intégré à l'application Flask, adapté à chaque profil utilisateur.</p>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>💡 Comment fonctionne le chatbot ?</h3>
+    <p>Le chatbot est construit sur l'API Gemini de Google (modèle gemini-pro). Il est intégré directement dans l'application Flask et reçoit un contexte dynamique à chaque requête : le profil de l'utilisateur connecté (admin / acheteur / fournisseur), ses données personnalisées issues du data warehouse, et le contenu des dashboards affichés.</p>
+    <p>Cela lui permet de répondre à des questions précises comme <em>"Pourquoi mon score IPC est-il faible ?"</em>, <em>"Quels sont mes 3 marchés les plus rentables ?"</em> ou <em>"Que signifie cette anomalie sur mon appel d'offres ?"</em> — sans que l'utilisateur n'ait besoin de comprendre les modèles ML.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Authentification et contexte</h4>
+        <p>Flask identifie le profil de l'utilisateur connecté et récupère ses données personnalisées depuis le data warehouse MySQL.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Construction du prompt</h4>
+        <p>Le message de l'utilisateur est enrichi avec le contexte (profil, KPIs, résultats ML) avant d'être envoyé à l'API Gemini. Le prompt système change selon le rôle.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Réponse personnalisée</h4>
+        <p>Gemini génère une réponse en français, adaptée au niveau de l'utilisateur. Les termes techniques ML sont expliqués en langage simple quand le profil n'est pas technique.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="img-grid cols3" style="margin-top:20px">
+    <div class="img-item">
+      <img src="images/chatbot.png" alt="Chatbot vue 1">
+      <div class="img-item-label">Chatbot — Vue 1</div>
+    </div>
+    <div class="img-item">
+      <img src="images/chatbot2.png" alt="Chatbot vue 2">
+      <div class="img-item-label">Chatbot — Vue 2</div>
+    </div>
+    <div class="img-item">
+      <img src="images/chatbot3.png" alt="Chatbot vue 3">
+      <div class="img-item-label">Chatbot — Vue 3</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     5. MÉTHODO / SCRUM
+════════════════════════════════════════════════════ -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon icon-arch">📋</div>
+    <div class="pj-section-info">
+      <h2>Méthodologie — Scrum en 4 sprints</h2>
+      <p>Projet mené en méthode agile Scrum sur 5 mois.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Sprint 1 — Collecte et ETL</h4><p>Connexion à l'API TUNEPS, extraction des données JSON, conception du data warehouse MySQL, développement de l'ETL Python.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Sprint 2 — Dashboards Power BI</h4><p>Conception et développement des 6 dashboards Power BI (admin, acheteur ×2, fournisseur ×2), définition des KPIs par profil.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Sprint 3 — Modèles ML</h4><p>Développement des 3 notebooks (Isolation Forest, Random Forest, K-Means + IPC), validation des modèles, intégration Flask.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Sprint 4 — Chatbot et finalisation</h4><p>Intégration de l'API Gemini, développement du chatbot contextuel, tests end-to-end, déploiement et rapport final.</p></div></div>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<footer style="padding:32px 0;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)">
+  <div class="wrap"><a href="index.html" style="color:var(--accent);font-weight:700">← Retour au portfolio</a> &nbsp;·&nbsp; © 2026 Mohamed Khalil Debaieb</div>
+</footer>
+
+<script>
+// Thème
+const btn=document.getElementById('themeBtn'),root=document.documentElement;
+function applyTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️ Thème':'🌙 Thème';localStorage.setItem('theme',t);}
+applyTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+// Lightbox
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img');
+document.querySelectorAll('.img-item:not(.empty) img').forEach(img=>{
+  img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');});
+});
+document.getElementById('lb-close').addEventListener('click',()=>lb.classList.remove('open'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+</script>
+</body>
+</html>

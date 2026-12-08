@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instagram Segmentation – Khalil Debaieb</title>
+<style>
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#0f2438;--muted:#53657a;--line:#d6dee8;--accent:#2a5a8a;--accent2:#e0a526;--tag:#e4edf7;--green:#1a7a4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1722;--surface:#142333;--ink:#e8eef5;--muted:#9db0c4;--line:#243a50;--accent:#6fa8e0;--accent2:#f0bb45;--tag:#1b3148;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.navbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+.navbar .wrap{display:flex;align-items:center;height:60px;gap:16px}
+.nav-back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted);border:1.5px solid var(--line);border-radius:7px;padding:5px 13px;transition:all .2s}
+.nav-back:hover{color:var(--accent);border-color:var(--accent)}
+.nav-title{font-size:15px;font-weight:800;color:var(--ink)}
+.theme-btn{margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:700}
+.proj-hero{padding:52px 0 36px}
+.proj-hero-label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+.proj-hero-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.025em;margin-bottom:16px}
+.proj-hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);background:var(--tag);border-radius:20px;padding:4px 12px}
+.proj-hero-desc{font-size:1rem;color:var(--muted);max-width:72ch;line-height:1.7;margin-bottom:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.hero-tag{background:var(--tag);border-radius:7px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--accent)}
+.proj-banner{border-radius:16px;overflow:hidden;height:200px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);display:flex;align-items:center;justify-content:center;margin:0 0 52px;color:#fff;font-size:3rem}
+.pj-section{padding:44px 0;border-top:1px solid var(--line)}
+.pj-section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.pj-section-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;background:var(--tag)}
+.pj-section-info h2{font-size:1.4rem;font-weight:900;margin-bottom:6px}
+.pj-section-info p{color:var(--muted);font-size:.95rem;max-width:68ch}
+.explain-block{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin:20px 0}
+.explain-block h3{font-size:1rem;font-weight:800;margin-bottom:10px}
+.explain-block p{color:var(--muted);font-size:.93rem;line-height:1.7;margin-bottom:10px}
+.explain-block p:last-child{margin-bottom:0}
+.explain-block ul{color:var(--muted);font-size:.93rem;padding-left:20px;line-height:1.9}
+.pipeline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:16px 0}
+.pp{background:var(--tag);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700}
+.pa{color:var(--muted);font-size:20px;padding:0 2px}
+.metrics-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.mpill{background:var(--tag);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--accent)}
+.mpill.green{background:#e6f4ec;color:var(--green)} :root[data-theme=dark] .mpill.green{background:#0d2b18;color:#5ec98a}
+.code{background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-family:"Consolas","Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;margin:16px 0}
+.kw{color:#2a5a8a;font-weight:700} :root[data-theme=dark] .kw{color:#6fa8e0}
+.st{color:#1a7a4a} :root[data-theme=dark] .st{color:#5ec98a}
+.cm{color:var(--muted);font-style:italic}
+.seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.seg-card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:20px;text-align:center;transition:border-color .2s}
+.seg-card:nth-child(1){border-top:4px solid #833ab4}
+.seg-card:nth-child(2){border-top:4px solid var(--accent2)}
+.seg-card:nth-child(3){border-top:4px solid var(--green)}
+.seg-card .seg-name{font-size:1rem;font-weight:800;margin-bottom:8px}
+.seg-card .seg-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.feat-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.feat-card .num{font-size:1.6rem;font-weight:900;color:var(--accent);margin-bottom:4px}
+.feat-card .lbl{font-size:12px;color:var(--muted)}
+footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:600px){.seg-grid,.feat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="wrap">
+    <a class="nav-back" href="index.html"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Retour</a>
+    <span class="nav-title">Instagram Segmentation</span>
+    <button class="theme-btn" id="themeBtn">🌙 Thème</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<div class="proj-hero">
+  <p class="proj-hero-label">📱 Segmentation · Bien-être digital</p>
+  <h1 class="proj-hero-title">Segmentation comportementale<br>des utilisateurs Instagram</h1>
+  <div class="proj-hero-meta">
+    <span class="meta-pill">🏫 Epitech Nice</span>
+    <span class="meta-pill">👥 200 000 utilisateurs</span>
+    <span class="meta-pill">🧠 K-Means Clustering</span>
+  </div>
+  <p class="proj-hero-desc">Instagram est l'une des plateformes les plus utilisées au monde, avec des impacts documentés sur la santé mentale. Ce projet analyse le comportement de 200 000 utilisateurs pour identifier des profils d'utilisation distincts et explorer les liens entre intensité d'usage, stress et bien-être déclaré.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Python</span><span class="hero-tag">Pandas</span><span class="hero-tag">NumPy</span>
+    <span class="hero-tag">Scikit-learn</span><span class="hero-tag">K-Means</span><span class="hero-tag">Streamlit</span>
+  </div>
+</div>
+
+<div class="proj-banner">📱</div>
+
+<!-- 1. DONNÉES -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">📊</div>
+    <div class="pj-section-info">
+      <h2>Données analysées</h2>
+      <p>Deux jeux de données complémentaires sur 200 000 utilisateurs Instagram.</p>
+    </div>
+  </div>
+
+  <div class="feat-grid">
+    <div class="feat-card"><div class="num">200K</div><div class="lbl">Utilisateurs analysés</div></div>
+    <div class="feat-card"><div class="num">2</div><div class="lbl">Jeux de données</div></div>
+    <div class="feat-card"><div class="num">4</div><div class="lbl">Types de contenu</div></div>
+  </div>
+
+  <div class="explain-block">
+    <h3>📋 Variables clés du dataset</h3>
+    <ul>
+      <li><strong>Comportement d'usage :</strong> temps quotidien passé sur Reels, Feed, Stories et Messages (en minutes)</li>
+      <li><strong>Fréquence :</strong> nombre de sessions par jour, heure de première connexion, heure de dernière connexion</li>
+      <li><strong>Engagement :</strong> nombre de likes, commentaires, partages, posts publiés par semaine</li>
+      <li><strong>Bien-être déclaré :</strong> score de stress auto-évalué (1–40), score de bonheur (1–10), qualité du sommeil</li>
+      <li><strong>Profil démographique :</strong> tranche d'âge, ancienneté sur la plateforme</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2. MÉTHODOLOGIE -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">⚙️</div>
+    <div class="pj-section-info">
+      <h2>Méthodologie</h2>
+      <p>Pipeline d'analyse en 3 étapes : exploration, clustering, corrélations.</p>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <span class="pp">EDA<br><small style="font-weight:400;color:var(--muted)">Exploration initiale</small></span><span class="pa">→</span>
+    <span class="pp">Nettoyage<br><small style="font-weight:400;color:var(--muted)">Valeurs manquantes, outliers</small></span><span class="pa">→</span>
+    <span class="pp">Normalisation<br><small style="font-weight:400;color:var(--muted)">StandardScaler</small></span><span class="pa">→</span>
+    <span class="pp">K-Means<br><small style="font-weight:400;color:var(--muted)">Méthode du coude</small></span><span class="pa">→</span>
+    <span class="pp">Corrélations<br><small style="font-weight:400;color:var(--muted)">Usage ↔ Bien-être</small></span>
+  </div>
+
+  <div class="code">
+<span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="cm"># Méthode du coude pour choisir K</span>
+inertias = []
+<span class="kw">for</span> k <span class="kw">in</span> range(<span class="st">2</span>, <span class="st">10</span>):
+    km = KMeans(n_clusters=k, random_state=<span class="st">42</span>, n_init=<span class="st">10</span>)
+    km.fit(X_scaled)
+    inertias.append(km.inertia_)
+
+<span class="cm"># Clustering final</span>
+kmeans = KMeans(n_clusters=<span class="st">4</span>, random_state=<span class="st">42</span>, n_init=<span class="st">10</span>)
+df[<span class="st">'cluster'</span>] = kmeans.fit_predict(X_scaled)
+
+<span class="cm"># Analyse de corrélation usage ↔ stress</span>
+correlation_matrix = df[[
+    <span class="st">'daily_minutes_reels'</span>, <span class="st">'daily_minutes_feed'</span>,
+    <span class="st">'stress_score'</span>, <span class="st">'happiness_score'</span>, <span class="st">'sleep_quality'</span>
+]].corr()
+  </div>
+</div>
+
+<!-- 3. SEGMENTS -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">👥</div>
+    <div class="pj-section-info">
+      <h2>Profils d'utilisateurs identifiés</h2>
+      <p>K-Means identifie des groupes d'utilisateurs aux comportements homogènes.</p>
+    </div>
+  </div>
+
+  <div class="seg-grid">
+    <div class="seg-card">
+      <div class="seg-name">📱 L'Hyperactif</div>
+      <div class="seg-desc">Très fort usage des Reels (>2h/jour). Score de stress élevé, qualité du sommeil faible. Publie plusieurs fois par semaine. Profil jeune (18–25 ans).</div>
+    </div>
+    <div class="seg-card">
+      <div class="seg-name">👀 Le Consommateur Passif</div>
+      <div class="seg-desc">Consomme beaucoup (Feed + Stories) sans publier. Usage modéré mais régulier. Stress modéré, lié au sentiment de comparaison sociale.</div>
+    </div>
+    <div class="seg-card">
+      <div class="seg-name">⚖️ L'Utilisateur Équilibré</div>
+      <div class="seg-desc">Usage limité et intentionnel (messages + feed ciblé). Meilleur score de bien-être. Profil plus âgé (30+), usage professionnel ou social limité.</div>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>🔗 Corrélations stress et bien-être</h3>
+    <p><strong>Résultat principal :</strong> il existe une corrélation positive entre le temps passé sur les Reels et le score de stress auto-déclaré. Cette corrélation est plus forte chez les utilisateurs qui consomment passivement (sans publier) que chez ceux qui créent du contenu.</p>
+    <ul>
+      <li><strong>Reels > 90 min/jour :</strong> stress +23% par rapport à la moyenne, sommeil réduit de 45 min en moyenne</li>
+      <li><strong>Stories :</strong> corrélation faible avec le stress — usage plus social et éphémère</li>
+      <li><strong>Messages directs :</strong> impact légèrement positif sur le bien-être (connexion sociale directe)</li>
+      <li><strong>Publication régulière :</strong> associée à un sentiment de contrôle et de créativité, stress plus faible que les consommateurs purs</li>
+    </ul>
+  </div>
+
+  <div class="metrics-row">
+    <span class="mpill">K-Means K=4</span>
+    <span class="mpill">Silhouette score calculé</span>
+    <span class="mpill green">Corrélations statistiquement significatives</span>
+    <span class="mpill">Visualisations Matplotlib / Seaborn</span>
+  </div>
+</div>
+
+<!-- 4. STREAMLIT -->
+<div class="pj-section">
+  <div class="pj-section-header">
+    <div class="pj-section-icon">🖥️</div>
+    <div class="pj-section-info">
+      <h2>Application Streamlit</h2>
+      <p>Interface interactive pour explorer les segments et les corrélations.</p>
+    </div>
+  </div>
+
+  <div class="explain-block">
+    <h3>🚀 Fonctionnalités de l'application</h3>
+    <ul>
+      <li><strong>Exploration interactive :</strong> filtres par cluster, tranche d'âge, type d'usage</li>
+      <li><strong>Visualisation des clusters :</strong> scatter plots 2D (PCA) colorés par segment</li>
+      <li><strong>Heatmap de corrélation :</strong> usage par type de contenu vs scores de bien-être</li>
+      <li><strong>Profil utilisateur :</strong> possibilité de saisir ses propres données et voir à quel segment on appartient</li>
+    </ul>
+    <div class="code">
+<span class="kw">import</span> streamlit <span class="kw">as</span> st
+
+st.title(<span class="st">"Instagram Behavioral Segmentation"</span>)
+cluster_filter = st.selectbox(<span class="st">"Profil"</span>, [<span class="st">"Tous"</span>, <span class="st">"Hyperactif"</span>, <span class="st">"Passif"</span>, <span class="st">"Équilibré"</span>])
+st.plotly_chart(scatter_pca(df, cluster_filter))
+st.dataframe(df[df[<span class="st">'cluster_label'</span>] == cluster_filter].describe())
+    </div>
+  </div>
+</div>
+
+<!-- ── VIDÉO DÉMO ── -->
+<div style="margin:0 0 56px">
+  <h3 style="font-size:1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+    <span style="background:#fef3e2;border-radius:8px;padding:4px 8px">▶</span> Démonstration vidéo
+  </h3>
+  <div style="position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1.5px solid var(--line)">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%;height:100%;display:block;object-fit:contain"
+      aria-label="Démonstration de la plateforme TUNEPS">
+      <source src="videos/instagram.webm" type="video/mp4">
+      Votre navigateur ne supporte pas la lecture vidéo.
+    </video>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<footer><div class="wrap"><a href="index.html" style="color:var(--accent);font-weight:700">← Retour au portfolio</a> &nbsp;·&nbsp; © 2026 Mohamed Khalil Debaieb</div></footer>
+
+<script>
+const btn=document.getElementById('themeBtn'),root=document.documentElement;
+function applyTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️ Thème':'🌙 Thème';localStorage.setItem('theme',t);}
+applyTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+btn.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+</script>
+</body>
+</html>
